@@ -61,6 +61,9 @@ The Ubuntu server (packages, Docker, Uptime Kuma, scripts, and timers) is define
 
 ![Grafana dashboard](docs/grafana.png)
 
+
+![Grafana dashboard](docs/grafana.png)
+
 Prometheus collects server metrics from Node Exporter every 15 seconds, and Grafana displays them.
 Only Grafana is reachable on the home network. The setup is in `monitoring/`.
 
