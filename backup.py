@@ -12,6 +12,7 @@ SOURCES = [
     "/var/lib/docker/volumes/uptime-kuma/_data",
     "/etc/netplan",
     "/etc/apt/sources.list.d",
+    "/home/stanpy/homelab-backup/terraform/terraform.tfstate",
 ]
 DEST = Path("/var/backups/homelab")
 
