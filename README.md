@@ -1,5 +1,7 @@
 # Homelab Backup to AWS S3
 
+![Checks](https://github.com/StanleyPangaruy/homelab-backup/actions/workflows/checks.yml/badge.svg)
+
 Automated daily backups of a self-hosted Uptime Kuma server to Amazon S3.
 
 ```mermaid
