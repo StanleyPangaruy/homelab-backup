@@ -27,3 +27,17 @@ Ubuntu Server, Docker, Python (boto3), systemd, AWS S3 and IAM
 ## Restore test
 I downloaded a backup from S3, extracted it, and started a second container
 from it on another port. All monitors and history were recovered.
+
+## Outage alerts
+Uptime Kuma can't send alerts when the home internet is down, so AWS watches from outside.
+
+```mermaid
+flowchart LR
+    V[Home server] -- every 5 min --> S[(S3 heartbeat)]
+    E[EventBridge] -- every 5 min --> F[Lambda]
+    F -- checks age --> S
+    F -- status changed --> N[SNS email]
+```
+
+If no heartbeat arrives for 15 minutes, I get one email, and another when it recovers.
+I tested it by stopping the heartbeat and confirming the alert.
