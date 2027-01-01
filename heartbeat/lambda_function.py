@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import boto3
 
@@ -13,7 +13,7 @@ STATE_KEY = os.environ.get("STATE_KEY", "heartbeat/state")
 
 def lambda_handler(event, context):
     last = s3.head_object(Bucket=BUCKET, Key="heartbeat/ping")["LastModified"]
-    age = (datetime.now(timezone.utc) - last).total_seconds() / 60
+    age = (datetime.now(UTC) - last).total_seconds() / 60
     status = "DOWN" if age > MAX_AGE_MINUTES else "UP"
 
     try:
