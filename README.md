@@ -58,6 +58,9 @@ The Ubuntu server (packages, Docker, Uptime Kuma, scripts, and timers) is define
 3. Add the AWS key to `/root/.aws/credentials`
 
 ## Metrics
+
+![Grafana dashboard](docs/grafana.png)
+
 Prometheus collects server metrics from Node Exporter every 15 seconds, and Grafana displays them.
 Only Grafana is reachable on the home network. The setup is in `monitoring/`.
 
