@@ -56,3 +56,9 @@ The Ubuntu server (packages, Docker, Uptime Kuma, scripts, and timers) is define
 1. Copy `ansible/vars.example.yml` to `ansible/vars.yml` and set the bucket name
 2. Run `sudo ansible-playbook playbook.yml` inside `ansible/`
 3. Add the AWS key to `/root/.aws/credentials`
+
+## Metrics
+Prometheus collects server metrics from Node Exporter every 15 seconds, and Grafana displays them.
+Only Grafana is reachable on the home network. The setup is in `monitoring/`.
+
+After a rebuild, import Grafana dashboard ID `1860`.

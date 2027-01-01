@@ -9,7 +9,7 @@
   tasks:
     - name: Install packages
       ansible.builtin.apt:
-        name: [docker.io, python3-boto3, python3-requests, git, curl]
+        name: [docker.io, docker-compose-v2, python3-boto3, python3-requests, git, curl]
         update_cache: true
         cache_valid_time: 3600
 
@@ -30,6 +30,10 @@
         restart_policy: always
         ports: ["3001:3001"]
         volumes: ["uptime-kuma:/app/data"]
+
+    - name: Run Prometheus and Grafana
+      community.docker.docker_compose_v2:
+        project_src: "{{ repo }}/monitoring"
 
     - name: Install scripts
       ansible.builtin.copy:
