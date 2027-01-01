@@ -41,3 +41,9 @@ flowchart LR
 
 If no heartbeat arrives for 15 minutes, I get one email, and another when it recovers.
 I tested it by stopping the heartbeat and confirming the alert.
+
+## Infrastructure as code
+The alert system (Lambda, EventBridge, SNS, and IAM) is defined in `terraform/`.
+
+1. Create `terraform/terraform.tfvars` with `bucket_name` and `alert_email`
+2. Run `terraform init`, `terraform plan`, then `terraform apply`

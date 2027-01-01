@@ -2,3 +2,7 @@
 credentials
 .env
 .aws/
+.terraform/
+*.tfstate*
+*.tfvars
+lambda.zip
