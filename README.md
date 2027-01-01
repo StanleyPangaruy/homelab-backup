@@ -1,0 +1,29 @@
+# Homelab Backup to AWS S3
+
+Automated daily backups of a self-hosted Uptime Kuma server to Amazon S3.
+
+```mermaid
+flowchart LR
+    T[systemd timer] --> P[Python script]
+    K[Uptime Kuma in Docker] --> P
+    P --> L[Local archive]
+    L --> S[(Private S3 bucket)]
+```
+
+## Built with
+Ubuntu Server, Docker, Python (boto3), systemd, AWS S3 and IAM
+
+## How it works
+1. Stops the container briefly so the database is copied cleanly
+2. Archives the app data and server config
+3. Restarts the container, even if archiving fails
+4. Uploads the archive to S3, where it expires after 30 days
+
+## Security
+- The IAM user can only upload to one folder and cannot read or delete
+- The bucket blocks all public access
+- Credentials are never stored in this repo
+
+## Restore test
+I downloaded a backup from S3, extracted it, and started a second container
+from it on another port. All monitors and history were recovered.

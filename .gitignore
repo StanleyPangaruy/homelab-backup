@@ -1,0 +1,4 @@
+*.tar.gz
+credentials
+.env
+.aws/
