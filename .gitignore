@@ -6,3 +6,4 @@ credentials
 *.tfstate*
 *.tfvars
 lambda.zip
+ansible/vars.yml

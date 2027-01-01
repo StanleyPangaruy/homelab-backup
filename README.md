@@ -49,3 +49,10 @@ The alert system (Lambda, EventBridge, SNS, and IAM) is defined in `terraform/`.
 
 1. Create `terraform/terraform.tfvars` with `bucket_name` and `alert_email`
 2. Run `terraform init`, `terraform plan`, then `terraform apply`
+
+## Server setup with Ansible
+The Ubuntu server (packages, Docker, Uptime Kuma, scripts, and timers) is defined in `ansible/`.
+
+1. Copy `ansible/vars.example.yml` to `ansible/vars.yml` and set the bucket name
+2. Run `sudo ansible-playbook playbook.yml` inside `ansible/`
+3. Add the AWS key to `/root/.aws/credentials`

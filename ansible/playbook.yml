@@ -1,0 +1,72 @@
+- name: Set up homelab server
+  hosts: localhost
+  connection: local
+  vars_files:
+    - vars.yml
+  vars:
+    repo: "{{ playbook_dir }}/.."
+
+  tasks:
+    - name: Install packages
+      ansible.builtin.apt:
+        name: [docker.io, python3-boto3, python3-requests, git, curl]
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Set time zone
+      community.general.timezone:
+        name: Asia/Manila
+
+    - name: Start Docker
+      ansible.builtin.systemd_service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Run Uptime Kuma
+      community.docker.docker_container:
+        name: uptime-kuma
+        image: louislam/uptime-kuma:2
+        restart_policy: always
+        ports: ["3001:3001"]
+        volumes: ["uptime-kuma:/app/data"]
+
+    - name: Install scripts
+      ansible.builtin.copy:
+        content: "{{ lookup('ansible.builtin.file', repo + '/' + item.src, rstrip=False) | replace('YOUR-BUCKET-NAME', bucket_name) }}"
+        dest: "/usr/local/bin/{{ item.dest }}"
+        mode: "0755"
+      loop:
+        - { src: backup.py, dest: homelab-backup.py }
+        - { src: heartbeat/heartbeat.py, dest: homelab-heartbeat.py }
+
+    - name: Install systemd units
+      ansible.builtin.copy:
+        src: "{{ repo }}/{{ item }}"
+        dest: /etc/systemd/system/
+        mode: "0644"
+      loop:
+        - homelab-backup.service
+        - homelab-backup.timer
+        - heartbeat/homelab-heartbeat.service
+        - heartbeat/homelab-heartbeat.timer
+
+    - name: Enable timers
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+        daemon_reload: true
+      loop:
+        - homelab-backup.timer
+        - homelab-heartbeat.timer
+
+    - name: Look for the AWS key
+      ansible.builtin.stat:
+        path: /root/.aws/credentials
+      register: aws_key
+
+    - name: Remind me to add the AWS key
+      ansible.builtin.debug:
+        msg: "Add the homelab-backup key to /root/.aws/credentials"
+      when: not aws_key.stat.exists
